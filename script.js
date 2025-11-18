@@ -10,7 +10,7 @@ const countriesContainer = document.querySelector('.countries');
 // https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}
 
 ///////////////////////////////////////
-
+/*
 const renderCountry = function (data, className = '') {
   const html = `
     <article class="country ${className}">
@@ -62,4 +62,8 @@ const getCountryAndNeighbour = function (country) {
 };
 
 // getCountryAndNeighbour('portugal');
-getCountryAndNeighbour('usa');
+getCountryAndNeighbour('tanzania');
+*/
+
+const request = fetch('https://restcountries.com/v2/name/portugal');
+console.log(request);
