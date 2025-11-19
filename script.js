@@ -378,10 +378,29 @@ const whereAmI = async function () {
     console.log(data);
 
     renderCountry(data[0]);
+
+    return `Your in ${dataGeo.city}, ${countryName}`;
   } catch (err) {
     console.error(`${err} 🔥`);
     renderError(`🔥 ${err.message}`);
   }
 };
 
-whereAmI();
+console.log('1 will get location');
+// const city = whereAmI();
+// console.log(city);
+
+// whereAmI()
+//   .then(city => console.log(`2: ${city}`))
+//   .catch(err => console.error(`2: ${err.message}`))
+//   .finally(() => console.log(`3: finished getting location`));
+
+(async function () {
+  try {
+    const city = await whereAmI();
+    console.log(`2: ${city}`);
+  } catch (err) {
+    console.log(`2: ${err.message} 💥`);
+  }
+  console.log('3: finished getting location');
+})();
