@@ -348,24 +348,40 @@ const getPosition = function () {
 };
 
 const whereAmI = async function () {
-  // Geolocation
-  const pos = await getPosition();
-  const { latitude: lat, longitude: lng } = pos.coords;
+  try {
+    // Geolocation
+    const pos = await getPosition();
+    const { latitude: lat, longitude: lng } = pos.coords;
 
-  // Reverse geocoding
-  const resGeo = await fetch(
-    `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`
-  );
-  const dataGeo = await resGeo.json();
-  console.log(dataGeo);
-  console.log(`am in ${dataGeo.city}, ${dataGeo.countryName}`);
-  //Country data
-  const res = await fetch(
-    `https://restcountries.com/v2/name/${dataGeo.countryName}`
-  );
-  const data = await res.json();
-  console.log(data);
-  renderCountry(data[0]);
+    // Reverse geocoding
+    const resGeo = await fetch(
+      `https://api.bigdatacloud.net/data/reverse-geocode-client?latitude=${lat}&longitude=${lng}`
+    );
+    if (!resGeo.ok) throw new Error('Problem getting location data');
+
+    const dataGeo = await resGeo.json();
+    console.log(dataGeo);
+
+    // FIX 1: Extract the simple country name before the comma
+    let countryName = dataGeo.countryName;
+    if (countryName.includes(',')) {
+      countryName = countryName.split(',')[0];
+    }
+
+    console.log(`am in ${dataGeo.city}, ${countryName}`);
+
+    //Country data
+    const res = await fetch(`https://restcountries.com/v2/name/${countryName}`);
+    if (!res.ok) throw new Error('Problem getting country data');
+
+    const data = await res.json();
+    console.log(data);
+
+    renderCountry(data[0]);
+  } catch (err) {
+    console.error(`${err} 🔥`);
+    renderError(`🔥 ${err.message}`);
+  }
 };
 
 whereAmI();
